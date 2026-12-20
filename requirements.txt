@@ -1,0 +1,10 @@
+# Moteur de traitement distribué (version alignée avec l'image Docker apache/spark:3.5.5-python3)
+pyspark==3.5.5
+
+# Génération de données synthétiques et manipulation tabulaire
+pandas>=2.2.0
+faker>=30.0.0
+numpy>=1.26.0
+
+# Lecture / inspection locale des fichiers Parquet avec pandas
+pyarrow>=17.0.0

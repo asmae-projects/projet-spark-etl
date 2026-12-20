@@ -1,0 +1,28 @@
+# Données générées et traitées (conserver uniquement la structure de dossiers)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Spark / Java
+derby.log
+metastore_db/
+spark-warehouse/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+captures/
+*.zip

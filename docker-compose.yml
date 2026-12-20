@@ -1,0 +1,93 @@
+services:
+  spark-master:
+    image: apache/spark:3.5.5-python3
+    container_name: spark-master
+    hostname: spark-master
+    
+    user: "0:0"
+    environment:
+      - SPARK_MASTER_HOST=spark-master
+      - SPARK_MASTER_PORT=7077
+      - SPARK_MASTER_WEBUI_PORT=8080
+      - SPARK_NO_DAEMONIZE=true
+      - SPARK_DAEMON_MEMORY=256m
+      - PYSPARK_PYTHON=python3
+      - PYSPARK_DRIVER_PYTHON=python3
+      - HOME=/tmp
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.master.Master
+      - --host
+      - spark-master
+      - --port
+      - "7077"
+      - --webui-port
+      - "8080"
+    ports:
+      - "8080:8080" 
+      - "7077:7077" 
+      - "4040:4040" 
+    volumes:
+      - ./data:/opt/spark/work-dir/data
+      - ./src:/opt/spark/work-dir/src:ro
+    working_dir: /opt/spark/work-dir
+    mem_limit: 1g
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://localhost:8080', timeout=2)\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    networks:
+      - spark-net
+
+  spark-worker:
+    image: apache/spark:3.5.5-python3
+    container_name: spark-worker
+    hostname: spark-worker
+    user: "0:0"
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    environment:
+      - SPARK_NO_DAEMONIZE=true
+      # Heap du démon Worker limitée pour éviter un OOM-kill dans la limite de 1 Go
+      - SPARK_DAEMON_MEMORY=200m
+      - PYSPARK_PYTHON=python3
+      - PYSPARK_DRIVER_PYTHON=python3
+      - HOME=/tmp
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.worker.Worker
+      - spark://spark-master:7077
+      - --cores
+      - "2"
+      - --memory
+      - 512M
+      - --webui-port
+      - "8081"
+      - --work-dir
+      - /tmp/spark-work
+    ports:
+      - "8081:8081" # Spark Worker Web UI
+    volumes:
+      - ./data:/opt/spark/work-dir/data
+      - ./src:/opt/spark/work-dir/src:ro
+    working_dir: /opt/spark/work-dir
+    mem_limit: 1g
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1g
+    networks:
+      - spark-net
+
+networks:
+  spark-net:
+    driver: bridge
