@@ -203,7 +203,3 @@ Pendant que le cluster tourne, vous pouvez inspecter les nœuds et les exécutio
 
 
 
-## Exemples de puces prêtes pour le CV
-
-> - **Pipeline ETL Apache Spark conteneurisé (PySpark, Docker, PowerShell)** : conception d'un cluster Spark Master/Worker sous Docker (contraintes 1 Go RAM/nœud), génération synthétique de 100 000 transactions e-commerce avec anomalies contrôlées, nettoyage distribué (déduplication, nulls, valeurs aberrantes) et export analytique Parquet (Snappy, partitionnement Silver/Gold).
-> - **Automatisation DevOps** : script PowerShell de bout en bout orchestrant génération de données, healthcheck via l'API REST Spark, soumission `spark-submit` et reporting qualité.
