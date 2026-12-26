@@ -201,15 +201,7 @@ Pendant que le cluster tourne, vous pouvez inspecter les nœuds et les exécutio
 
 ---
 
-## Pistes d'évolution (Roadmap)
 
-- Orchestration planifiée avec **Apache Airflow** ou **Prefect**.
-- Format transactionnel **Delta Lake** ou **Apache Iceberg** (ACID, time travel, `MERGE`).
-- Tests unitaires PySpark avec **`pytest`** et validation de qualité avec **Great Expectations**.
-- Pipeline **CI/CD GitHub Actions** (lint `ruff`, validation `docker compose config`, tests unitaires).
-- Couche de visualisation (**Streamlit**, **Metabase** ou **Power BI**) branchée sur `data/processed/`.
-
----
 
 ## Exemples de puces prêtes pour le CV
 
