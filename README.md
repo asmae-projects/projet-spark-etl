@@ -6,7 +6,7 @@
 ![PowerShell](https://img.shields.io/badge/Automation-PowerShell-5391FE?logo=powershell&logoColor=white)
 ![Format](https://img.shields.io/badge/Storage-Parquet%20%28Snappy%29-4B8BBE)
 
-Projet **portfolio Data Engineering & DevOps** démontrant la conception, la conteneurisation et l'automatisation de bout en bout d'un pipeline ETL **Apache Spark** léger (optimisé pour tourner confortablement sur un PC personnel).
+Projet  Data Engineering & DevOps** démontrant la conception, la conteneurisation et l'automatisation de bout en bout d'un pipeline ETL **Apache Spark** léger (optimisé pour tourner confortablement sur un PC personnel).
 
 Il génère **100 000 transactions e-commerce réalistes** (avec doublons, valeurs nulles et anomalies numériques injectés volontairement), les nettoie en distribué sur un cluster **Spark Master / Worker** sous Docker, calcule des KPIs métier et exporte les tables analytiques en **Parquet** (compression Snappy).
 
